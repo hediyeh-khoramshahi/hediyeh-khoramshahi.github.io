@@ -202,6 +202,8 @@
             $folioItems.each(function() {
 
                 $(this).on('click', function(e) {
+                    // let the project-page link open its page instead of the lightbox
+                    if ($(e.target).closest('.item-folio__project-link').length) return;
                     e.preventDefault();
                     var items = $(this).data('pswp-items') || [],
                         clickedIndex = $(e.target).closest('[data-pswp-index]').data('pswp-index'),
