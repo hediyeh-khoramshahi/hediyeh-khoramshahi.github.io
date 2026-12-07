@@ -1,103 +1,99 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>Who Gets the Green? — Hediyeh Khoramshahi</title>
     <meta name="description" content="GIS research testing the 3-30-300 rule against deprivation data in London.">
     <meta name="author" content="Hediyeh Khoramshahi">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../css/base.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/vendor.css">
-    <link rel="stylesheet" href="../css/main.css">
-    <link rel="stylesheet" href="project.css">
-    <script src="../js/modernizr.js"></script>
+    <link rel="stylesheet" href="../css/kg.css">
     <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
 </head>
-<body id="top" class="pf-page">
+<body id="top">
 
-    <header class="s-header pf-header">
-        <nav class="header-nav-wrap">
-            <ul class="header-nav">
-                <li><a href="../index.html#home" title="home">Home</a></li>
-                <li><a href="../index.html#about" title="about">About</a></li>
-                <li><a href="../index.html#experience" title="experience">Experience</a></li>
-                <li class="current"><a href="../index.html#projects" title="projects">Projects</a></li>
-                <li><a href="../index.html#blog" title="blog">Blog</a></li>
-                <li><a href="../index.html#contact" title="contact">Contact</a></li>
-            </ul>
+    <header class="kg-bar">
+        <a class="kg-bar__name" href="../index.html">HEDIYEH KHORAMSHAHI</a>
+        <button class="kg-menu" aria-expanded="false" aria-controls="kg-nav">Menu</button>
+        <nav class="kg-nav" id="kg-nav" aria-label="Main">
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#portfolio" class="is-current">Portfolio</a>
+            <a href="../index.html#publications">Publications</a>
+            <a href="../index.html#cv">CV</a>
+            <a href="../index.html#contact">Contact</a>
         </nav>
-        <a class="header-menu-toggle" href="#0"><span>Menu</span></a>
     </header>
 
-    <main class="pf-main">
+    <main>
     <section class="pf-hero">
-        <div class="pf-hero__text">
-            <h3>GIS research · London · 2025</h3>
-            <h1>Who Gets the Green?</h1>
-            <p class="lead">Does the 3-30-300 rule show who lacks access to urban green?</p>
-            <p class="pf-meta">Spatial inequality and the 3-30-300 rule in London</p>
-        </div>
         <div class="pf-hero__img"><figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/deprivation.jpg" class="portfolio-lightbox" data-size="2000x1521"><img src="../images/portfolio/who-gets-the-green/deprivation.jpg" alt="Index of Multiple Deprivation map of Greater London by LSOA" width="2000" height="1521"></a>
+<a href="../images/portfolio/who-gets-the-green/deprivation.jpg" class="portfolio-lightbox" data-size="2000x1521"><img src="../images/portfolio/who-gets-the-green/deprivation.jpg" alt="Index of Multiple Deprivation map of Greater London by LSOA" loading="lazy" width="2000" height="1521"></a>
 <figcaption>Index of Multiple Deprivation, Greater London, by LSOA.</figcaption>
 </figure></div>
+        <div class="pf-hero__text">
+            <h1>Who Gets the Green?</h1>
+            <h2>GIS research · London · 2025</h2>
+            <p class="kg-q">Does the 3-30-300 rule show who lacks access to urban green?</p>
+            <p>London has strong green-space goals, but access is uneven. Used on its own, the 3-30-300 rule oversimplifies this. Layered with the Index of Multiple Deprivation and 2021 Census data, it becomes a tool for finding structural environmental injustice across all 4,835 LSOAs of Greater London.</p>
+        </div>
     </section>
-
-    <section class="pf-intro">
-        <div class="pf-intro__text"><p>London has strong green-space goals, but access is uneven. Used on its own, the 3-30-300 rule oversimplifies this. Layered with the Index of Multiple Deprivation and 2021 Census data, it becomes a tool for finding structural environmental injustice across all 4,835 LSOAs of Greater London.</p></div><dl class="pf-facts"><div><dt>Findings</dt><dd>17.5% of LSOAs fail the three-trees test; 60% are more than 300 m from a quality green space</dd></div><div><dt>Tools</dt><dd>QGIS, open data, IMD 2019, LSOA boundaries 2021, Census 2021</dd></div><div><dt>Team</dt><dd>Ayesha Parveen, Hediyeh Khoramshahi</dd></div><div><dt>Supervision</dt><dd>Dr. Leonie Fischer</dd></div></dl>
-    </section>
+    <dl class="pf-facts"><div><dt>Findings</dt><dd>17.5% of LSOAs fail the three-trees test; 60% are more than 300 m from a quality green space</dd></div><div><dt>Tools</dt><dd>QGIS, open data, IMD 2019, LSOA boundaries 2021, Census 2021</dd></div><div><dt>Team</dt><dd>Ayesha Parveen, Hediyeh Khoramshahi</dd></div><div><dt>Supervision</dt><dd>Dr. Leonie Fischer</dd></div></dl>
 <section class="pf-block">
-<div class="pf-text"><h3>The rule</h3><h2>Three tests</h2><p>Three trees visible from home, 30% canopy in the neighbourhood, and 300 m to a quality green space.</p></div>
+<div class="pf-text"><div class="pf-label">The rule</div><h2>Three tests</h2><p>Three trees visible from home, 30% canopy in the neighbourhood, and 300 m to a quality green space.</p></div>
 <figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/rule.jpg" class="portfolio-lightbox" data-size="1744x981"><img src="../images/portfolio/who-gets-the-green/rule.jpg" alt="The 3-30-300 rule" width="1744" height="981"></a>
+<a href="../images/portfolio/who-gets-the-green/rule.jpg" class="portfolio-lightbox" data-size="1744x981"><img src="../images/portfolio/who-gets-the-green/rule.jpg" alt="The 3-30-300 rule" loading="lazy" width="1744" height="981"></a>
 <figcaption>The rule, operationalised.</figcaption>
 </figure><div class="pf-two"><figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/three-trees.jpg" class="portfolio-lightbox" data-size="2000x1409"><img src="../images/portfolio/who-gets-the-green/three-trees.jpg" alt="3 tree visibility test" width="2000" height="1409"></a>
+<a href="../images/portfolio/who-gets-the-green/three-trees.jpg" class="portfolio-lightbox" data-size="2000x1409"><img src="../images/portfolio/who-gets-the-green/three-trees.jpg" alt="3 tree visibility test" loading="lazy" width="2000" height="1409"></a>
 <figcaption>3 trees visible from home.</figcaption>
 </figure><figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/canopy-30.jpg" class="portfolio-lightbox" data-size="2000x1521"><img src="../images/portfolio/who-gets-the-green/canopy-30.jpg" alt="30 percent tree cover test" width="2000" height="1521"></a>
+<a href="../images/portfolio/who-gets-the-green/canopy-30.jpg" class="portfolio-lightbox" data-size="2000x1521"><img src="../images/portfolio/who-gets-the-green/canopy-30.jpg" alt="30 percent tree cover test" loading="lazy" width="2000" height="1521"></a>
 <figcaption>30% canopy cover.</figcaption>
 </figure></div><div class="pf-two"><figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/access-300m.jpg" class="portfolio-lightbox" data-size="2000x1521"><img src="../images/portfolio/who-gets-the-green/access-300m.jpg" alt="300 metre access test" width="2000" height="1521"></a>
+<a href="../images/portfolio/who-gets-the-green/access-300m.jpg" class="portfolio-lightbox" data-size="2000x1521"><img src="../images/portfolio/who-gets-the-green/access-300m.jpg" alt="300 metre access test" loading="lazy" width="2000" height="1521"></a>
 <figcaption>300 m to a quality green space.</figcaption>
 </figure><figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/deprivation.jpg" class="portfolio-lightbox" data-size="2000x1521"><img src="../images/portfolio/who-gets-the-green/deprivation.jpg" alt="Deprivation map" width="2000" height="1521"></a>
+<a href="../images/portfolio/who-gets-the-green/deprivation.jpg" class="portfolio-lightbox" data-size="2000x1521"><img src="../images/portfolio/who-gets-the-green/deprivation.jpg" alt="Deprivation map" loading="lazy" width="2000" height="1521"></a>
 <figcaption>Deprivation deciles, 4,835 LSOAs.</figcaption>
 </figure></div>
 </section>
 <section class="pf-block">
-<div class="pf-text"><h3>Method</h3><h2>From open data to a diagnosis</h2><p>All steps were run in QGIS with open data, at LSOA level. Each test result is compared with deprivation deciles and with Census ethnicity, migration and language variables.</p></div>
+<div class="pf-text"><div class="pf-label">Method</div><h2>From open data to a diagnosis</h2><p>All steps were run in QGIS with open data, at LSOA level. Each test result is compared with deprivation deciles and with Census ethnicity, migration and language variables.</p></div>
 <figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/workflow.jpg" class="portfolio-lightbox" data-size="2000x1340"><img src="../images/portfolio/who-gets-the-green/workflow.jpg" alt="GIS workflow from data to findings" width="2000" height="1340"></a>
+<a href="../images/portfolio/who-gets-the-green/workflow.jpg" class="portfolio-lightbox" data-size="2000x1340"><img src="../images/portfolio/who-gets-the-green/workflow.jpg" alt="GIS workflow from data to findings" loading="lazy" width="2000" height="1340"></a>
 <figcaption>The GIS workflow.</figcaption>
 </figure>
 </section>
 <section class="pf-block">
-<div class="pf-text"><h3>Results</h3><h2>Where the rule fails</h2><p>Wealth and green access map onto each other: the same neighbourhoods that the IMD marks as most deprived carry the largest deficits.</p></div>
+<div class="pf-text"><div class="pf-label">Results</div><h2>Where the rule fails</h2><p>Wealth and green access map onto each other: the same neighbourhoods that the IMD marks as most deprived carry the largest deficits.</p></div>
 <figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/sunburst.jpg" class="portfolio-lightbox" data-size="2000x1600"><img src="../images/portfolio/who-gets-the-green/sunburst.jpg" alt="Sunburst of LSOAs by borough, deprivation class and rule status" width="2000" height="1600"></a>
+<a href="../images/portfolio/who-gets-the-green/sunburst.jpg" class="portfolio-lightbox" data-size="2000x1600"><img src="../images/portfolio/who-gets-the-green/sunburst.jpg" alt="Sunburst of LSOAs by borough, deprivation class and rule status" loading="lazy" width="2000" height="1600"></a>
 <figcaption>LSOAs by borough, deprivation class and 3-30-300 rule status.</figcaption>
 </figure><figure class="pf-fig">
-<a href="../images/portfolio/who-gets-the-green/two-cities.jpg" class="portfolio-lightbox" data-size="1950x1219"><img src="../images/portfolio/who-gets-the-green/two-cities.jpg" alt="Tale of two cities: wealth concentration in London" width="1950" height="1219"></a>
+<a href="../images/portfolio/who-gets-the-green/two-cities.jpg" class="portfolio-lightbox" data-size="1950x1219"><img src="../images/portfolio/who-gets-the-green/two-cities.jpg" alt="Tale of two cities: wealth concentration in London" loading="lazy" width="1950" height="1219"></a>
 <figcaption>London, a tale of two cities.</figcaption>
 </figure>
 </section>
 
-    <nav class="pf-next">
-        <a href="../index.html#projects" class="btn btn--stroke">All projects</a>
-        <a href="after-the-experiment.html" class="btn btn--stroke">Next: After the Experiment</a>
+    <nav class="pf-next" aria-label="More projects">
+        <a href="../index.html#portfolio" class="kg-btn">All projects</a>
+        <a href="after-the-experiment.html" class="kg-btn">Next: After the Experiment</a>
     </nav>
     </main>
 
-    <footer>
-        <div class="row footer-bottom">
-            <div class="col-twelve">
-                <div class="copyright">
-                    <span>© Copyright Hediyeh Khoramshahi 2026</span>
-                    <span>Urban Planning Professional</span>
-                </div>
-            </div>
-        </div>
+    <footer class="kg-foot">
+        <h2>PROJECT OVERVIEW</h2>
+        <ul>
+            <li><a href="after-the-experiment.html">After the Experiment</a></li>
+            <li><a href="grijo-em-comum.html">Grijó em Comum</a></li>
+            <li><a href="neckar-nexus.html">Neckar Nexus</a></li>
+            <li><a href="who-gets-the-green.html">Who Gets the Green?</a></li>
+        </ul>
+        <p><a href="../index.html">Back to the homepage</a></p>
+        <small>© Hediyeh Khoramshahi 2026</small>
     </footer>
 
     <div aria-hidden="true" class="pswp" role="dialog" tabindex="-1">
@@ -117,6 +113,7 @@
 
     <script src="../js/jquery-3.2.1.min.js"></script>
     <script src="../js/plugins.js"></script>
+    <script src="../js/kg.js"></script>
     <script src="project.js"></script>
 </body>
 </html>
