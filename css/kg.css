@@ -6,7 +6,7 @@
  * =================================================================== */
 :root {
     --head: "Arial Black", "Archivo Black", "Arial Bold", sans-serif;
-    --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --btn:  "Jost", "Futura", "Century Gothic", sans-serif;
     --black: #000000;
     --grey: #5f5f5f;
@@ -29,7 +29,10 @@ p { margin: 0 0 24px; }
 .kg-nav { display: flex; gap: 0; margin-left: auto; }
 .kg-nav a { font-weight: 600; font-size: 15px; line-height: 45px; padding: 0 15px; text-decoration: none; white-space: nowrap; }
 .kg-nav a:hover, .kg-nav a.is-current { color: #9a9a9a; }
-.kg-menu { display: none; margin-left: auto; background: none; border: 1px solid #ffffff; color: #ffffff; font: 600 14px/1 var(--body); padding: 9px 14px; cursor: pointer; }
+.kg-menu { display: none; margin-left: auto; width: 34px; height: 26px; padding: 0; background: none; border: 0; cursor: pointer; position: relative; }
+.kg-menu span { position: absolute; left: 0; right: 0; height: 3px; background: #ffffff; }
+.kg-menu span:nth-child(1) { top: 0; } .kg-menu span:nth-child(2) { top: 11px; } .kg-menu span:nth-child(3) { top: 22px; }
+.kg-top { display: none; }
 
 /* hero: three tall images, then the name on a black band */
 .kg-hero { padding: 89px 0 74px; }
@@ -46,7 +49,7 @@ p { margin: 0 0 24px; }
 .kg-band h2 { font-size: 80px; line-height: 1.4; }
 
 /* about: white card over a grey photograph */
-.kg-about { position: relative; padding: 100px 0; background: #8c8c8c url("../images/about-bg.jpg") center / cover no-repeat fixed; }
+.kg-about { position: relative; padding: 100px 0; background: #8c8c8c url("../images/about-bg.jpg") center / cover no-repeat; }
 .kg-about__card { width: var(--col); max-width: calc(100% - 40px); margin: 0 auto; background: #ffffff; display: grid; grid-template-columns: 1fr 1fr; gap: 46px; padding: 56px 74px 56px 68px; }
 .kg-about__head { text-align: center; }
 .kg-about__head h2 { font-size: 70px; line-height: 98px; }
@@ -147,42 +150,92 @@ p { margin: 0 0 24px; }
 .pf-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px; align-items: start; }
 .pf-next { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; padding: 70px 20px 100px; }
 
-/* smaller screens */
+/* smaller screens: keep the desktop layout, just tighter */
 @media (max-width: 1260px) {
-    .kg-project, .pf-hero { grid-template-columns: 62% minmax(0, 1fr); }
-    .kg-project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) 62%; }
+    .kg-project, .pf-hero { grid-template-columns: 64% minmax(0, 1fr); }
+    .kg-project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) 64%; }
+    .kg-project__text, .pf-hero__text { padding: 0 24px; }
     .kg-mosaic { padding-left: 20px; padding-right: 20px; }
+    .kg-cv { gap: 40px 50px; }
 }
-@media (max-width: 1000px) {
-    .kg-menu { display: block; }
-    .kg-nav { display: none; position: absolute; top: 82px; left: 0; right: 0; background: var(--black); flex-direction: column; padding: 8px 20px 20px; }
-    .kg-nav.is-open { display: flex; }
-    .kg-bar__name { font-size: 22px; }
-    .kg-hero { padding: 40px 0; }
+@media (max-width: 1060px) {
+    .kg-bar__in { gap: 14px; }
+    .kg-bar__name { font-size: 24px; }
+    .kg-nav a { font-size: 14px; padding: 0 9px; }
+    .kg-hero__row a { height: 380px; }
+    .kg-about__card { padding: 44px 40px; gap: 34px; }
+    .kg-about__head h2 { font-size: 56px; line-height: 76px; }
+    .kg-project { height: 600px; }
+    .pf-hero { height: 600px; }
+    .kg-project__text h3, .pf-hero__text h1 { font-size: 38px; line-height: 50px; }
+    .kg-project__text h4 { font-size: 24px; }
+    .kg-band h2 { font-size: 60px; }
+    .kg-name h1 { font-size: 54px; }
+}
+@media (max-width: 900px) {
+    .kg-bar__name { font-size: 19px; }
+    .kg-nav a { font-size: 13px; padding: 0 6px; }
     .kg-hero__row a { height: 320px; }
-    .kg-name h1 { font-size: 44px; }
-    .kg-band { min-height: 150px; }
-    .kg-band h2 { font-size: 46px; line-height: 1.2; }
-    .kg-about { background-attachment: scroll; padding: 50px 0; }
-    .kg-about__card { grid-template-columns: 1fr; padding: 36px 24px; gap: 28px; }
-    .kg-about__head h2 { font-size: 48px; line-height: 64px; }
-    .kg-project, .kg-project:nth-of-type(even), .pf-hero { grid-template-columns: 1fr; height: auto; margin: 0 0 40px; }
-    .kg-project:nth-of-type(even) .kg-project__img { order: 0; }
-    .kg-project__img, .pf-hero__img { height: 420px; }
-    .kg-project__text, .pf-hero__text { width: auto; padding: 32px 20px 0; }
-    .kg-project__text h3, .pf-hero__text h1, .pf-text h2 { font-size: 36px; line-height: 46px; }
-    .kg-gallery, .kg-cards, .kg-cv, .pf-facts, .pf-two { grid-template-columns: 1fr; }
-    .kg-gallery { padding: 30px 20px 60px; }
-    .kg-card { min-height: 0; }
-    .kg-mosaic { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 260px; }
-    .kg-mosaic .m1, .kg-mosaic .m2 { grid-row: auto; grid-column: auto; }
-    .kg-contact h2 { font-size: 50px; line-height: 70px; }
+    .kg-name h1 { font-size: 46px; }
+    .kg-gallery img { height: 240px; }
+    .kg-project { height: 500px; }
+    .pf-hero { height: 500px; }
 }
-@media (max-width: 560px) {
-    .kg-bar__name { font-size: 17px; }
-    .kg-hero__row { grid-template-columns: 1fr; }
-    .kg-name { height: 220px; }
-    .kg-name h1 { font-size: 34px; }
-    .kg-band h2 { font-size: 34px; }
-    .kg-project__img, .pf-hero__img { height: 300px; }
+
+/* phones: Katja's mobile layout */
+@media (max-width: 760px) {
+    body { font-size: 13px; line-height: 21px; }
+    html { scroll-padding-top: 67px; }
+    .kg-bar { height: 67px; }
+    .kg-bar__in { max-width: calc(100% - 24px); }
+    .kg-bar__name { font-size: 18px; }
+    .kg-menu { display: block; }
+    .kg-nav { display: none; position: absolute; top: 67px; left: 0; right: 0; background: var(--black); flex-direction: column; padding: 10px 24px 24px; }
+    .kg-nav a { font-size: 18px; line-height: 48px; padding: 0; }
+    .kg-nav.is-open { display: flex; }
+    .kg-hero { padding: 47px 0 67px; }
+    .kg-hero__row { max-width: calc(100% - 24px); gap: 12px; }
+    .kg-hero__row a { height: 162px; }
+    .kg-name { height: 101px; }
+    .kg-name h1 { font-size: 23px; line-height: 1.2; }
+    .kg-band { min-height: 0; padding: 34px 20px; }
+    .kg-band h2 { font-size: 30px; line-height: 50px; word-break: break-word; }
+    .kg-about { padding: 36px 0 52px; }
+    .kg-about__card { max-width: calc(100% - 50px); display: flex; flex-direction: column; gap: 0; padding: 60px 28px 52px; }
+    .kg-about__head { display: contents; }
+    .kg-about__head h2 { order: 1; font-size: 35px; line-height: 50px; text-align: center; }
+    .kg-about__head .kg-sub { order: 2; text-align: center; font-size: 11px; line-height: 18px; margin: 4px 0 26px; }
+    .kg-about__text { order: 3; padding: 0; }
+    .kg-about__head img { order: 4; width: 100%; height: auto; aspect-ratio: 264 / 264; margin-top: 18px; }
+    .kg-about__text p:last-child { margin-bottom: 0; }
+    .kg-project, .kg-project:nth-of-type(even), .pf-hero { display: block; height: auto; margin: 0 0 40px; }
+    .kg-project__img, .pf-hero__img { height: 165px; }
+    .kg-project__text, .pf-hero__text { width: auto; padding: 32px 12px 30px; }
+    .kg-project__text h3, .pf-hero__text h1 { font-size: 30px; line-height: 44px; }
+    .kg-project__text h4 { font-size: 22px; line-height: 30px; margin: 0 0 26px; }
+    .pf-hero__text h2 { font-size: 18px; line-height: 26px; margin: 8px 0 22px; }
+    .kg-btn { font-size: 20px; line-height: 28px; padding: 13px 22px; min-width: 188px; text-align: center; margin-top: 8px; }
+    .kg-btn--grey { min-width: 0; font-size: 15px; padding: 4px 18px; }
+    .kg-gallery { grid-template-columns: 1fr; padding: 24px 12px 40px; gap: 18px; }
+    .kg-gallery img { height: 240px; }
+    .kg-gallery figcaption { font-size: 15px; padding: 12px; }
+    .kg-cards { grid-template-columns: 1fr 1fr; gap: 14px; padding: 30px 0 50px; max-width: calc(100% - 24px); }
+    .kg-card { min-height: 0; padding: 18px 10px; gap: 12px; font-size: 12px; line-height: 18px; }
+    .kg-card b { font-size: 14px; line-height: 20px; }
+    .kg-cv { grid-template-columns: 1fr; gap: 10px; padding: 34px 0 50px; max-width: calc(100% - 48px); }
+    .kg-cv h3 { font-size: 24px; line-height: 34px; }
+    .kg-mosaic { padding: 24px 12px 40px; grid-template-columns: 1fr 1fr; grid-template-rows: 300px 160px 160px; gap: 8px; }
+    .kg-mosaic .m1 { grid-row: 1 / 2; grid-column: 1 / 2; }
+    .kg-mosaic .m2 { grid-column: 1 / 3; grid-row: 2 / 3; }
+    .kg-mosaic .m3 { grid-row: 1 / 2; grid-column: 2 / 3; }
+    .kg-mosaic .m4 { grid-column: 1 / 3; grid-row: 3 / 4; }
+    .kg-contact h2 { font-size: 40px; line-height: 60px; }
+    .kg-contact p { font-size: 15px; }
+    .kg-foot ul { gap: 10px 24px; }
+    .kg-foot li a { font-size: 15px; }
+    .pf-facts, .pf-two { grid-template-columns: 1fr; gap: 14px; }
+    .pf-block { padding-top: 50px; max-width: calc(100% - 24px); }
+    .pf-text h2 { font-size: 28px; line-height: 38px; }
+    .pf-fig figcaption { font-size: 14px; line-height: 20px; padding: 12px; }
+    .kg-top { display: flex; position: fixed; right: 16px; bottom: 18px; z-index: 40; width: 46px; height: 46px; background: #ffffff; box-shadow: 0 1px 5px rgba(0,0,0,.4); align-items: center; justify-content: center; text-decoration: none; font: 700 22px/1 var(--body); }
 }
