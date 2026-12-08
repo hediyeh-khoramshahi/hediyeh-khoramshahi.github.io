@@ -24,10 +24,10 @@ p { margin: 0 0 24px; }
 
 /* black bar */
 .kg-bar { position: sticky; top: 0; z-index: 50; height: 82px; background: var(--black); color: #ffffff; }
-.kg-bar__in { width: var(--col); max-width: calc(100% - 40px); height: 100%; margin: 0 auto; display: flex; align-items: center; gap: 30px; }
+.kg-bar__in { width: 1080px; max-width: calc(100% - 40px); height: 100%; margin: 0 auto; display: flex; align-items: center; gap: 30px; }
 .kg-bar__name { font-family: var(--head); font-size: 30px; line-height: 1; text-decoration: none; white-space: nowrap; }
 .kg-nav { display: flex; gap: 0; margin-left: auto; }
-.kg-nav a { font-weight: 600; font-size: 15px; line-height: 45px; padding: 0 15px; text-decoration: none; white-space: nowrap; }
+.kg-nav a { font-weight: 600; font-size: 15px; line-height: 45px; padding: 0 11px; text-decoration: none; white-space: nowrap; }
 .kg-nav a { transition: color .4s ease; }
 .kg-nav a:hover, .kg-nav a.is-current { color: rgb(117,117,117); }
 .kg-nav__close, .kg-overlay { display: none; }
@@ -100,6 +100,13 @@ p { margin: 0 0 24px; }
 .kg-card:hover .kg-card__arrow { opacity: 1; visibility: visible; }
 .kg-card b { display: block; font-weight: 400; font-size: 18px; line-height: 25px; }
 .kg-card p { margin: 0; }
+
+.kg-intro { text-align: center; font-weight: 700; font-size: 18px; line-height: 26px; margin: 50px 20px 0; }
+.kg-cards--expertise { padding-top: 34px; }
+.kg-cards--expertise .kg-card { min-height: 270px; }
+.kg-lang { border: 1px solid #ffffff; line-height: 26px !important; padding: 0 8px !important; margin-left: 10px; align-self: center; }
+
+.kg-dl { text-align: center; margin: 50px 20px 0; }
 
 /* map mosaic */
 .kg-mosaic { padding: 50px 71px 80px; display: grid; grid-template-columns: 1.6fr 1fr 1.9fr; grid-template-rows: 300px 330px; gap: 12px; }
@@ -207,6 +214,8 @@ p { margin: 0 0 24px; }
     .kg-nav.is-open { transform: none; }
     .kg-nav a { color: var(--black); font-weight: 400; font-size: 18px; line-height: 52px; padding: 0; }
     .kg-nav a.is-current, .kg-nav a:hover { color: rgb(117,117,117); }
+    .kg-lang { border-color: var(--black); align-self: flex-start; margin: 14px 0 0; }
+    .kg-intro { font-size: 15px; margin-top: 30px; }
     .kg-nav__close { display: block; position: absolute; top: 22px; right: 22px; width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
     .kg-nav__close::before, .kg-nav__close::after { content: ""; position: absolute; left: 3px; right: 3px; top: 14px; height: 2px; background: var(--black); transform: rotate(45deg); }
     .kg-nav__close::after { transform: rotate(-45deg); }
