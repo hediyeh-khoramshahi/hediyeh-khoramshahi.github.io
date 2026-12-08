@@ -27,8 +27,10 @@
     var wide = window.matchMedia('(min-width: 761px)');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    var bar = document.querySelector('.kg-bar');
     function update() {
         var vh = window.innerHeight;
+        if (bar) bar.classList.toggle('is-scrolled', window.scrollY > 10);
         px.forEach(function (img) {
             var box = img.parentElement;
             if (!wide.matches || still.matches) { img.style.transform = ''; img.style.height = ''; return; }
