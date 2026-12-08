@@ -50,20 +50,4 @@
     window.addEventListener('resize', onScroll);
     window.addEventListener('load', update);
     update();
-
-    /* reveal: sections fade up as they enter the screen */
-    var revealSel = '.sh, .about, .stats li, .xp__item, .pr, .early figure, .hl__item, .cv__col, .kg-mosaic a, .pf-facts div, .pf-text, .pf-fig';
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-        Array.prototype.forEach.call(document.querySelectorAll(revealSel), function (el, i) {
-            var r = el.getBoundingClientRect();
-            if (r.top < window.innerHeight) return; /* already on screen: show at once */
-            el.classList.add('rv');
-            var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-            el.style.transitionDelay = Math.min(sib % 4, 3) * 80 + 'ms';
-            io.observe(el);
-        });
-    }
 })();
