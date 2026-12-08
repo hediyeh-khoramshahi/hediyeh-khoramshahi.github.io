@@ -22,7 +22,7 @@
     var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
     var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
 
-    /* parallax: the image moves at a fifth of the scroll speed (desktop only) */
+    /* parallax: the image drifts gently while scrolling (desktop only) */
     var px = Array.prototype.slice.call(document.querySelectorAll('.kg-px'));
     var wide = window.matchMedia('(min-width: 761px)');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,8 +34,10 @@
             if (!wide.matches || still.matches) { img.style.transform = ''; img.style.height = ''; return; }
             var r = box.getBoundingClientRect();
             if (r.bottom < -50 || r.top > vh + 50) return;
-            img.style.height = Math.max(vh, box.offsetHeight) + 'px';
-            img.style.transform = 'translate3d(0,' + (-0.8 * r.top).toFixed(1) + 'px,0)';
+            var H = box.offsetHeight, h = Math.round(H * 1.18);
+            var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + H)));
+            img.style.height = h + 'px';
+            img.style.transform = 'translate3d(0,' + (-(h - H) * p).toFixed(1) + 'px,0)';
         });
         if (links.length) {
             var current = -1;
