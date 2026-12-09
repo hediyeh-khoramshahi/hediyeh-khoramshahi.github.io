@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/vendor.css">
-    <link rel="stylesheet" href="../css/kg.css?v=14">
+    <link rel="stylesheet" href="../css/kg.css?v=15">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hediyeh Khoramshahi">
     <meta property="og:title" content="Who Gets the Green? — Hediyeh Khoramshahi">
@@ -94,6 +94,31 @@
 </figure>
 </section>
 
+<section class="pf-block">
+<div class="pf-text"><div class="pf-label">Technical workflow</div><h2>How each test was measured</h2><p>All 4,835 LSOAs of Greater London (2021 boundaries) were the unit of analysis. Every step ran in QGIS on open data.</p>
+<dl class="pf-steps">
+<div><dt>300 m test</dt><dd>Public green spaces over 1 hectare count as quality green space. LSOA centroids were tested against 300 m buffers, giving each area a yes or no for access.</dd></div>
+<div><dt>3 and 30 tests</dt><dd>From tree data, tree visibility and canopy share were calculated per LSOA. An area passes with three or more visible trees and with at least 30% canopy cover.</dd></div>
+<div><dt>Overlay</dt><dd>IMD 2019 deprivation deciles were joined to the LSOA polygons. Each test result was then cross-tabulated with deprivation and with Census 2021 ethnicity, migration and language variables.</dd></div>
+</dl>
+<h3 class="pf-h3">Limitations</h3>
+<ul class="pf-list">
+<li><b>Straight-line distance.</b> Buffers do not follow walking routes, so barriers such as rail lines or main roads are not counted and real access may be lower.</li>
+<li><b>Area averages.</b> LSOA results hide differences between streets and homes within one area.</li>
+<li><b>Quality by size.</b> Green space quality is defined by size only, not by facilities, safety or upkeep.</li>
+<li><b>Tree data coverage.</b> Tree records can differ between boroughs, so whole boroughs below the 3-tree threshold may partly reflect gaps in the data.</li>
+</ul></div>
+</section>
+<section class="pf-block">
+<div class="pf-text"><div class="pf-label">Planning recommendations</div><h2>From diagnosis to action</h2>
+<ol class="pf-list">
+<li><b>Use the layered rule as a screening tool.</b> Rank the LSOAs where deprivation and green deficits overlap, and start tree planting and new small green spaces there.</li>
+<li><b>Match each test to its own tool.</b> Street trees answer the 3 test, canopy programmes the 30 test, and new or opened-up green spaces the 300 m test.</li>
+<li><b>Check priority areas on the ground.</b> Test walking-network distance and visit sites before investing.</li>
+<li><b>Plan with the people most affected.</b> Read the results with Census data, so programmes and engagement reach communities with recent migration and language barriers.</li>
+</ol></div>
+</section>
+
     <section class="pf-takeaways">
         <h2>Key results</h2>
         <ol>
@@ -105,7 +130,7 @@
 
     <nav class="pf-next" aria-label="More projects">
         <a href="../index.html#portfolio" class="kg-btn">All projects</a>
-        <a href="after-the-experiment.html" class="kg-btn">Next: After the Experiment</a>
+        <a href="chitgar-symphony.html" class="kg-btn">Next: Chitgar Symphony</a>
     </nav>
     </main>
 
@@ -118,6 +143,9 @@
             <li><a href="grijo-em-comum.html">Grijó em Comum</a></li>
             <li><a href="neckar-nexus.html">Neckar Nexus</a></li>
             <li><a href="who-gets-the-green.html">Who Gets the Green?</a></li>
+            <li><a href="chitgar-symphony.html">Chitgar Symphony</a></li>
+            <li><a href="pedestrian-serenade.html">Pedestrian Serenade</a></li>
+            <li><a href="it-takes-a-village.html">It Takes a Village</a></li>
         </ul>
         <a class="kg-btn kg-btn--grey" href="../index.html">Back to the homepage</a>
         <small>© Hediyeh Khoramshahi 2026</small>
@@ -140,7 +168,7 @@
 
     <script src="../js/jquery-3.2.1.min.js"></script>
     <script src="../js/plugins.js"></script>
-    <script src="../js/kg.js?v=11"></script>
+    <script src="../js/kg.js?v=12"></script>
     <script src="project.js"></script>
 </body>
 </html>

@@ -653,3 +653,16 @@ body { background: var(--linen); }
 .pf-takeaways { background: #ffffff; }
 .kg-intro, .pf-text .pf-label { color: #8a5a1e; }
 ::selection { background: var(--ochre); color: #ffffff; }
+
+/* lists and steps inside project text */
+.pf-text .pf-list { margin: 18px 0 0; padding-left: 22px; text-align: left; }
+.pf-text .pf-list li { margin: 0 0 12px; padding-left: 4px; }
+.pf-text .pf-list li::marker { color: var(--ochre, #c48a3a); font-weight: 700; }
+.pf-text .pf-h3 { font-size: 20px; line-height: 28px; color: var(--brand); margin: 30px 0 4px; text-align: left; }
+.pf-steps { margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: left; }
+.pf-steps div { background: #ffffff; border: 1px solid var(--line-2); border-top: 3px solid var(--brand); border-radius: 0 0 10px 10px; padding: 16px 18px; }
+.pf-steps dt { font-weight: 700; color: var(--brand); margin-bottom: 6px; }
+.pf-steps dd { margin: 0; font-size: 15px; line-height: 24px; }
+@media (max-width: 760px) { .pf-steps { grid-template-columns: 1fr; } }
+.kg-gallery figcaption a { color: inherit; text-decoration: none; }
+.kg-gallery figcaption a:hover { color: var(--brand); }

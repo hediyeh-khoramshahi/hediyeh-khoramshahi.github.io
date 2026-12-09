@@ -65,9 +65,9 @@
     var base = s ? s.getAttribute('src').split('js/kg.js')[0] : '';
     var P = 'images/portfolio/';
     var G = {
-        chitgar: { t: 'Chitgar Symphony', f: ['chitgar-symphony.jpg', 'chitgar-symphony2.jpg', 'chitgar-symphony3.jpg', 'chitgar-symphony4.jpg', 'chitgar-symphony5.jpg'] },
-        pedestrian: { t: 'Pedestrian Serenade', f: ['pedestrian-serenade.jpg', 'pedestrian-serenade2.jpg', 'pedestrian-serenade/site-context-' + (de ? 'de' : 'en') + '.jpg'] },
-        village: { t: 'It Takes a Village to Raise a Child', f: ['It%20Takes%20a%20Village%20to%20Raise%20a%20Child%201.jpg', 'village-2.jpg'] },
+        chitgar: { t: 'Chitgar Symphony', link: 'projects/chitgar-symphony.html', f: ['chitgar-symphony.jpg', 'chitgar-symphony2.jpg', 'chitgar-symphony3.jpg', 'chitgar-symphony4.jpg', 'chitgar-symphony5.jpg'] },
+        pedestrian: { t: 'Pedestrian Serenade', link: 'projects/pedestrian-serenade.html', f: ['pedestrian-serenade.jpg', 'pedestrian-serenade2.jpg', 'pedestrian-serenade/site-context-' + (de ? 'de' : 'en') + '.jpg'] },
+        village: { t: 'It Takes a Village to Raise a Child', link: 'projects/it-takes-a-village.html', f: ['It%20Takes%20a%20Village%20to%20Raise%20a%20Child%201.jpg', 'village-2.jpg'] },
         river: { t: 'River of Life', f: ['River%20of%20life.jpg'] },
         thesis: { t: 'After the Experiment', f: ['after-the-experiment/street-map.jpg'], link: 'projects/after-the-experiment.html' },
         green: { t: 'Who Gets the Green?', f: ['gallery/who-gets-green-1.jpg', 'gallery/who-gets-green-2.jpg', 'gallery/who-gets-green-3.jpg', 'gallery/who-gets-green-4.jpg'], link: 'projects/who-gets-the-green.html' }

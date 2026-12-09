@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../css/vendor.css">
-    <link rel="stylesheet" href="../../css/kg.css?v=14">
+    <link rel="stylesheet" href="../../css/kg.css?v=15">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hediyeh Khoramshahi">
     <meta property="og:title" content="Who Gets the Green? — Hediyeh Khoramshahi">
@@ -94,6 +94,31 @@
 </figure>
 </section>
 
+<section class="pf-block">
+<div class="pf-text"><div class="pf-label">Technischer Workflow</div><h2>Wie jeder Test gemessen wurde</h2><p>Analyseeinheit waren alle 4.835 LSOAs von Greater London (Grenzen von 2021). Alle Schritte liefen in QGIS mit offenen Daten.</p>
+<dl class="pf-steps">
+<div><dt>300-m-Test</dt><dd>Öffentliche Grünflächen über 1 Hektar gelten als hochwertige Grünflächen. Die Mittelpunkte der LSOAs wurden gegen 300-m-Puffer geprüft, so erhält jedes Gebiet ein Ja oder Nein für den Zugang.</dd></div>
+<div><dt>3- und 30-Test</dt><dd>Aus Baumdaten wurden Sichtbarkeit von Bäumen und Kronenanteil je LSOA berechnet. Ein Gebiet besteht mit drei oder mehr sichtbaren Bäumen und mit mindestens 30 % Kronendach.</dd></div>
+<div><dt>Überlagerung</dt><dd>Die Deprivationsdezile des IMD 2019 wurden mit den LSOA-Flächen verknüpft. Jedes Testergebnis wurde dann mit Deprivation und mit den Zensus-2021-Variablen zu Ethnizität, Migration und Sprache kreuztabelliert.</dd></div>
+</dl>
+<h3 class="pf-h3">Grenzen</h3>
+<ul class="pf-list">
+<li><b>Luftlinie.</b> Puffer folgen keinen Fußwegen, Barrieren wie Bahntrassen oder Hauptstraßen fehlen, der tatsächliche Zugang kann also schlechter sein.</li>
+<li><b>Gebietsmittelwerte.</b> LSOA-Ergebnisse verdecken Unterschiede zwischen Straßen und Wohnungen innerhalb eines Gebiets.</li>
+<li><b>Qualität nach Größe.</b> Die Qualität von Grünflächen wird nur über die Größe bestimmt, nicht über Ausstattung, Sicherheit oder Pflege.</li>
+<li><b>Abdeckung der Baumdaten.</b> Baumdaten können sich zwischen Bezirken unterscheiden, daher können ganze Bezirke unter der 3-Bäume-Schwelle zum Teil Datenlücken zeigen.</li>
+</ul></div>
+</section>
+<section class="pf-block">
+<div class="pf-text"><div class="pf-label">Planungsempfehlungen</div><h2>Von der Diagnose zum Handeln</h2>
+<ol class="pf-list">
+<li><b>Die geschichtete Regel als Filter nutzen.</b> Die LSOAs priorisieren, in denen Deprivation und Grünmangel zusammenfallen, und dort mit Baumpflanzungen und neuen kleinen Grünflächen beginnen.</li>
+<li><b>Jedem Test sein eigenes Instrument.</b> Straßenbäume für den 3-Test, Kronendach-Programme für den 30-Test, neue oder geöffnete Grünflächen für den 300-m-Test.</li>
+<li><b>Prioritäre Gebiete vor Ort prüfen.</b> Fußwegedistanzen testen und Orte besuchen, bevor investiert wird.</li>
+<li><b>Mit den Betroffenen planen.</b> Die Ergebnisse mit Zensusdaten lesen, damit Programme und Beteiligung Gemeinschaften mit kürzlicher Migration und Sprachbarrieren erreichen.</li>
+</ol></div>
+</section>
+
     <section class="pf-takeaways">
         <h2>Zentrale Ergebnisse</h2>
         <ol>
@@ -105,7 +130,7 @@
 
     <nav class="pf-next" aria-label="Weitere Projekte">
         <a href="../index.html#portfolio" class="kg-btn">Alle Projekte</a>
-        <a href="after-the-experiment.html" class="kg-btn">Weiter: After the Experiment</a>
+        <a href="chitgar-symphony.html" class="kg-btn">Weiter: Chitgar Symphony</a>
     </nav>
     </main>
 
@@ -118,6 +143,9 @@
             <li><a href="grijo-em-comum.html">Grijó em Comum</a></li>
             <li><a href="neckar-nexus.html">Neckar Nexus</a></li>
             <li><a href="who-gets-the-green.html">Who Gets the Green?</a></li>
+            <li><a href="chitgar-symphony.html">Chitgar Symphony</a></li>
+            <li><a href="pedestrian-serenade.html">Pedestrian Serenade</a></li>
+            <li><a href="it-takes-a-village.html">It Takes a Village</a></li>
         </ul>
         <a class="kg-btn kg-btn--grey" href="../index.html">Zurück zur Startseite</a>
         <small>© Hediyeh Khoramshahi 2026</small>
@@ -140,7 +168,7 @@
 
     <script src="../../js/jquery-3.2.1.min.js"></script>
     <script src="../../js/plugins.js"></script>
-    <script src="../../js/kg.js?v=11"></script>
+    <script src="../../js/kg.js?v=12"></script>
     <script src="../../projects/project.js"></script>
 </body>
 </html>
