@@ -66,7 +66,7 @@
     var P = 'images/portfolio/';
     var G = {
         chitgar: { t: 'Chitgar Symphony', f: ['chitgar-symphony.jpg', 'chitgar-symphony2.jpg', 'chitgar-symphony3.jpg', 'chitgar-symphony4.jpg', 'chitgar-symphony5.jpg'] },
-        pedestrian: { t: 'Pedestrian Serenade', f: ['pedestrian-serenade.jpg', 'pedestrian-serenade2.jpg', 'pedestrian-serenade/map-context-' + (de ? 'de' : 'en') + '.jpg'] },
+        pedestrian: { t: 'Pedestrian Serenade', f: ['pedestrian-serenade.jpg', 'pedestrian-serenade2.jpg', 'pedestrian-serenade/site-context-' + (de ? 'de' : 'en') + '.jpg'] },
         village: { t: 'It Takes a Village to Raise a Child', f: ['It%20Takes%20a%20Village%20to%20Raise%20a%20Child%201.jpg', 'village-2.jpg'] },
         river: { t: 'River of Life', f: ['River%20of%20life.jpg'] },
         thesis: { t: 'After the Experiment', f: ['after-the-experiment/street-map.jpg'], link: 'projects/after-the-experiment.html' },
