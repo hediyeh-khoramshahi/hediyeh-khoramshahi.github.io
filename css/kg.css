@@ -621,3 +621,23 @@ body.kg-lb-open { overflow: hidden; }
 @keyframes kgLbIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
 .kg-lb__stage img.is-fade { animation: kgLbIn .45s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .pf-fig a img, .kg-lb__stage img.is-fade { transition: none; animation: none; } }
+
+/* more motion (only when .kg-motion is set by kg.js) */
+.kg-split .kg-w { display: inline-block; white-space: nowrap; }
+.kg-motion .kg-split .kg-ch { display: inline-block; opacity: 0; transform: translateY(.55em) rotate(4deg); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.kg-motion .kg-split.is-in .kg-ch { opacity: 1; transform: none; }
+@keyframes kgRise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes kgUnveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.kg-motion .kg-hero__row a.kg-intro-el, .kg-motion .pf-hero__text > .kg-intro-el { animation: kgRise 1s var(--ease) both; }
+.kg-motion .pf-hero__img.kg-intro-el { animation: kgUnveil 1.3s cubic-bezier(.65,0,.35,1) both; }
+.kg-motion .pf-text .pf-label { position: relative; padding-left: 0; transition: padding-left .7s var(--ease); }
+.kg-motion .pf-text .pf-label::before { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: 2px; background: var(--brand-light, #b9d3b5); transition: width .7s var(--ease); }
+.kg-motion .pf-text .pf-label.is-in { padding-left: 34px; }
+.kg-motion .pf-text .pf-label.is-in::before { width: 24px; }
+.kg-motion .pf-takeaways h2 { position: relative; }
+.kg-motion .pf-takeaways h2::after { content: ""; display: block; height: 2px; width: 0; margin-top: 10px; background: var(--brand); transition: width 1s var(--ease) .1s; }
+.kg-motion .pf-takeaways h2.is-in::after { width: 56px; }
+.kg-band h2, .kg-contact > h2 { overflow: hidden; }
+.kg-progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 60; background: linear-gradient(90deg, var(--brand-light, #b9d3b5), #d9822b); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+.kg-gallery figure, .kg-mosaic a, .kg-hero__row a { will-change: transform; }
+.kg-mosaic a, .kg-hero__row a { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
