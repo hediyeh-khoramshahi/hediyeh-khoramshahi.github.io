@@ -673,7 +673,7 @@ body { background: var(--linen); }
 .kg-name .kg-name__role { margin: 14px 0 0; font-family: var(--btn); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: .2em; text-transform: uppercase; color: #dfe5d8; }
 .kg-cards--expertise { counter-reset: ex; }
 .kg-cards--expertise .kg-card { counter-increment: ex; }
-.kg-cards--expertise .kg-card::before { content: counter(ex, decimal-leading-zero); display: block; font: 700 13px/1 var(--head); letter-spacing: .16em; color: var(--ochre); margin-bottom: -4px; }
+.kg-cards--expertise .kg-card b::before { content: counter(ex, decimal-leading-zero); display: block; font: 700 13px/1 var(--head); font-stretch: 100%; letter-spacing: .16em; color: var(--ochre); margin-bottom: 12px; }
 main { counter-reset: pr; }
 .kg-project { counter-increment: pr; }
 .kg-project__text::before { content: counter(pr, decimal-leading-zero) " — " attr(data-kind); display: block; font: 700 12px/1 var(--head); letter-spacing: .18em; color: var(--ochre); margin-bottom: 14px; text-transform: uppercase; }
