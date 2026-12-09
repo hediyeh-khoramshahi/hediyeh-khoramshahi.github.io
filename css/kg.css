@@ -666,3 +666,15 @@ body { background: var(--linen); }
 @media (max-width: 760px) { .pf-steps { grid-template-columns: 1fr; } }
 .kg-gallery figcaption a { color: inherit; text-decoration: none; }
 .kg-gallery figcaption a:hover { color: var(--brand); }
+
+/* finishing touches: contour texture, role line, numbering */
+.kg-name, .kg-band { background-image: url(../images/contours.svg); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.kg-contact { background: url(../images/contours.svg) center/cover no-repeat, linear-gradient(160deg, #2f4a3a 0%, #22382b 100%); }
+.kg-name .kg-name__role { margin: 14px 0 0; font-family: var(--btn); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: .2em; text-transform: uppercase; color: #dfe5d8; }
+.kg-cards--expertise { counter-reset: ex; }
+.kg-cards--expertise .kg-card { counter-increment: ex; }
+.kg-cards--expertise .kg-card::before { content: counter(ex, decimal-leading-zero); display: block; font: 700 13px/1 var(--head); letter-spacing: .16em; color: var(--ochre); margin-bottom: -4px; }
+main { counter-reset: pr; }
+.kg-project { counter-increment: pr; }
+.kg-project__text::before { content: counter(pr, decimal-leading-zero) " — " attr(data-kind); display: block; font: 700 12px/1 var(--head); letter-spacing: .18em; color: var(--ochre); margin-bottom: 14px; text-transform: uppercase; }
+@media (max-width: 760px) { .kg-name .kg-name__role { font-size: 11.5px; letter-spacing: .14em; padding: 0 10px; } }
