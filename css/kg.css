@@ -565,3 +565,7 @@ section[aria-label] > .kg-project:first-child { margin-top: 64px; }
 .pf-takeaways b { color: var(--brand); }
 @media (max-width: 900px) { .pf-takeaways ol { grid-template-columns: 1fr; gap: 22px; } }
 @media (max-width: 760px) { .pf-takeaways { margin-top: 56px; padding: 28px 22px; } .pf-takeaways h2 { font-size: 20px; } }
+
+/* note marking work added after the original project */
+.pf-text .pf-added { margin: 16px 0 0; padding: 12px 16px; background: #fbf4ea; border-left: 3px solid #d9822b; border-radius: 0 8px 8px 0; font-size: 14.5px; line-height: 23px; color: var(--ink-2); text-align: left; }
+.pf-text .pf-added b { color: #9a5418; }
