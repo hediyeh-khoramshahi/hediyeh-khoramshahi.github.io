@@ -608,3 +608,16 @@ body.kg-lb-open { overflow: hidden; }
   .kg-lb__stage img { max-height: calc(100vh - 240px); }
   .kg-lb__thumbs button { width: 64px; height: 44px; }
 }
+
+/* scroll animations (added by kg.js, skipped with reduced motion) */
+.kg-anim { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.kg-anim.is-in { opacity: 1; transform: none; }
+.kg-wipe img { clip-path: inset(0 100% 0 0); transform: scale(1.04); transition: clip-path 1.5s cubic-bezier(.65,0,.35,1), transform 1.9s var(--ease); transition-delay: inherit; }
+.kg-wipe.is-in img { clip-path: inset(0 0 0 0); transform: none; }
+.pf-fig a { display: block; overflow: hidden; }
+.pf-fig a img { transition: transform 1.2s var(--ease); }
+.pf-fig a:hover img { transform: scale(1.025); }
+/* lightbox: soft fade between images */
+@keyframes kgLbIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+.kg-lb__stage img.is-fade { animation: kgLbIn .45s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .pf-fig a img, .kg-lb__stage img.is-fade { transition: none; animation: none; } }

@@ -86,6 +86,7 @@
     var g = null, i = 0, last = null;
     function show(k) {
         i = (k + g.f.length) % g.f.length;
+        img.classList.remove('is-fade'); void img.offsetWidth; img.classList.add('is-fade');
         img.src = base + P + g.f[i];
         img.alt = g.t + ' ' + (i + 1);
         count.textContent = g.f.length > 1 ? (i + 1) + ' / ' + g.f.length : '';
@@ -130,4 +131,32 @@
         if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
         if (Math.abs(dx) > 50 && g.f.length > 1) show(i + (dx < 0 ? 1 : -1));
     });
+})();
+
+/* scroll animations: maps and diagrams draw in from left to right, cards and text rise softly */
+(function () {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var groups = [
+        ['.pf-fig, .kg-gallery figure, .kg-mosaic a', 'kg-anim kg-wipe'],
+        ['.pf-text, .pf-facts > div, .pf-takeaways, .kg-card, .kg-about, .kg-cv > div', 'kg-anim']
+    ];
+    var els = [];
+    groups.forEach(function (g) {
+        Array.prototype.forEach.call(document.querySelectorAll(g[0]), function (el) {
+            if (el.closest('.kg-lb')) return;
+            g[1].split(' ').forEach(function (c) { el.classList.add(c); });
+            var sibs = Array.prototype.filter.call(el.parentElement.children, function (x) { return x.classList.contains('kg-anim'); });
+            el.style.transitionDelay = (Math.min(sibs.indexOf(el), 5) * 0.09) + 's';
+            els.push(el);
+        });
+    });
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var el = e.target; io.unobserve(el);
+            el.classList.add('is-in');
+            setTimeout(function () { el.classList.remove('kg-anim', 'kg-wipe', 'is-in'); el.style.transitionDelay = ''; }, 2200);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
 })();
