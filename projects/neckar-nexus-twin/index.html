@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Research prototype: a georeferenced urban twin of the central Bad Cannstatt riverfront for the Neckar Nexus studio project.">
+<title>Neckar Nexus Urban Twin | River Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site-theme.css">
+<link rel="stylesheet" href="neckar.css">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<script>if(window.top!==window.self)document.documentElement.classList.add("embedded")</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Neckar Nexus Urban Twin home"><span class="brand-icon"><i></i><i></i><i></i><i></i></span><span>RIVER<span class="brand-light">/</span>TWIN</span></a>
+  <div class="top-location"><span class="map-pin">◎</span> Stuttgart <span class="header-separator">/</span> Bad Cannstatt <span class="header-separator">/</span> Neckar</div>
+  <div class="top-right"><a class="header-btn site-back" href="../neckar-nexus.html" target="_top" title="Back to the Neckar Nexus project page">← <span>Portfolio</span></a><span class="live"><span></span> OPEN-DATA PROTOTYPE</span><button class="header-btn" id="exportTop" title="Export current view">↓ <span>Export</span></button></div>
+</header>
+<main>
+<section class="intro">
+  <div><p class="eyebrow">NECKAR NEXUS · PARTICIPATORY PLANNING</p><h1>Neckar <span>Urban Twin</span></h1><p class="subtitle">A georeferenced model of the central Bad Cannstatt riverfront: how close are everyday places to the river, and where could the plan unfold?</p></div>
+  <div class="intro-right"><div class="statusline"><span class="statusdot"></span><strong>Added in 2026</strong></div><div>Supplementary prototype · studio project 2025</div></div>
+</section>
+<nav class="tabs" aria-label="Main views">
+  <button class="tab active" data-tab="lab"><span class="tab-icon">▱</span> River lab</button>
+  <button class="tab" data-tab="strategy"><span class="tab-icon">▥</span> Strategy &amp; phases</button>
+  <button class="tab" data-tab="governance"><span class="tab-icon">◈</span> Governance &amp; participation</button>
+  <button class="tab" data-tab="evidence"><span class="tab-icon">≡</span> Evidence &amp; methods</button>
+</nav>
+
+<section id="lab" class="view active">
+  <div class="workspace">
+    <aside class="card controls">
+      <div class="panel-top"><span class="section-label">RIVER ACCESS</span><button class="text-btn" id="reset">Reset</button></div>
+      <h2>Walking distance</h2><p class="muted small">Distance from the river edge over land, as the crow flies.</p>
+      <div class="control"><label for="band">Band around the river <strong id="bandVal">300 m</strong></label><input id="band" type="range" min="100" max="500" step="100" value="300"><div class="range-scale"><span>100 m</span><span>500 m</span></div></div>
+      <div class="divider"></div>
+      <p class="section-label">EVERYDAY PLACES</p>
+      <div class="cat-list" id="catList"></div>
+      <div class="divider"></div>
+      <p class="section-label">PLAN PHASE</p>
+      <p class="muted small">Highlights the kinds of real places each phase works with. The studio plan does not fix exact sites.</p>
+      <div class="phase-pick" id="phasePick">
+        <button data-phase="0" class="selected">Off</button><button data-phase="1">I</button><button data-phase="2">II</button><button data-phase="3">III</button>
+      </div>
+      <div class="save-msg" id="saveMsg" role="status"></div>
+    </aside>
+    <div class="map-column">
+      <section class="card map-card">
+        <div class="map-header"><div><div class="section-label">SPATIAL MODEL</div><h2>Bad Cannstatt riverfront</h2></div><div class="segmented" aria-label="Display mode"><button class="active" id="view3d">3D</button><button id="view2d">2D</button></div></div>
+        <div class="map-wrap" id="mapWrap">
+          <canvas id="city" aria-label="Interactive georeferenced 3D model of the Bad Cannstatt riverfront. Select a building or a place for details."></canvas>
+          <div class="map-top"><span class="map-chip"><i></i> OFFICIAL LoD2 + OSM</span><span class="map-chip" id="modelPhase">River access</span></div>
+          <div class="map-tools"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="rotate" title="Rotate clockwise" aria-label="Rotate clockwise">↻</button><button id="panView" title="Toggle pan mode" aria-label="Toggle pan mode" aria-pressed="false">✥</button><button id="homeView" title="Reset view" aria-label="Reset view">⌂</button></div>
+          <div class="map-bottom"><span id="mapInstructions">Drag to rotate · Scroll to zoom · Select a building or place</span><span id="scaleLabel">LoD2 · OSM · ETRS89</span></div>
+          <div id="mapDetail" class="map-detail" hidden><button aria-label="Close feature details" id="closeDetail">×</button><div id="featureDetail"></div></div>
+          <div class="north" title="Grid north"><span>N</span><div id="northArrow">▲</div></div>
+        </div>
+        <div class="map-footer">
+          <div class="legend"><span><i class="legend-color river"></i> Neckar</span><span><i class="legend-color band"></i> Walking band</span><span><i class="legend-color green"></i> Green space</span><span><i class="legend-color crossing"></i> River crossing</span><span><i class="legend-color gray"></i> Buildings</span></div>
+          <label class="shade-toggle"><input id="treesLayer" type="checkbox" checked> Trees</label><label class="shade-toggle"><input id="shadows" type="checkbox"> Sun &amp; shade</label>
+        </div>
+        <div class="sunbar"><span>☀</span><label for="sunDate">Solar study</label><input id="sunDate" type="date" value="2026-06-21" aria-label="Shadow study date"><input id="sunTime" type="range" min="6" max="21" step=".5" value="17" aria-label="Local time"><strong id="timeVal">17:00</strong></div><div class="map-data-line"><span id="sunInfo">Solar position at selected date and time · flat-ground approximation</span><a href="https://opengeodata.lgl-bw.de/" target="_blank" rel="noopener">© LGL BW</a> (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">DL-DE BY 2.0</a>) · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OSM</a></div>
+      </section>
+      <section class="card geo-strip"><div><span class="section-label">SPATIAL DATA</span><strong id="nBuildings">–</strong><small>LoD2 building objects</small></div><div><span class="section-label">MAPPED GREENERY</span><strong id="nTrees">–</strong><small>OSM trees (not census)</small></div><div><span class="section-label">RIVER CROSSINGS</span><strong id="nCross">–</strong><small>Bridges and footbridges in view</small></div><button class="secondary" data-go="strategy">Open the strategy</button></section>
+      <section class="comparison">
+        <div class="comparison-heading"><div><p class="section-label">WITHIN THE BAND</p><h2>What lies close to the river</h2></div><span class="muted small" id="bandNote">within 300 m of the river edge</span></div>
+        <div class="metric-grid">
+          <article class="card metric"><span class="metric-icon amber-icon">◎</span><p>Everyday places</p><strong id="mPlaces">–</strong><small id="mPlacesSub" class="delta">of mapped places</small></article>
+          <article class="card metric"><span class="metric-icon violet-icon">⌂</span><p>Community, education</p><strong id="mCommunity">–</strong><small id="mCommunitySub" class="delta">places</small></article>
+          <article class="card metric"><span class="metric-icon green-icon">♧</span><p>Green share of land</p><strong id="mGreen">–</strong><small id="mGreenSub" class="delta">mapped green areas</small></article>
+          <article class="card metric"><span class="metric-icon teal-icon">▦</span><p>Buildings</p><strong id="mBuildings">–</strong><small id="mBuildingsSub" class="delta">of LoD2 buildings</small></article>
+        </div>
+      </section>
+    </div>
+    <aside class="insights">
+      <section class="card insight-card">
+        <div class="panel-top"><span class="section-label" id="insightLabel">READING THE RIVERFRONT</span><span class="tag">OPEN DATA</span></div>
+        <h2 id="insightTitle">Places by distance</h2><p id="insightText" class="summary"></p>
+        <div id="catBars" class="scores"></div>
+        <div class="divider"></div>
+        <p class="section-label" id="phaseListLabel">RIVER CROSSINGS IN VIEW</p><div id="phaseList" class="takeaways"></div>
+      </section>
+      <section class="card governance-preview" id="weatherCard">
+        <div class="panel-top"><span class="section-label">CONDITIONS NOW</span><span class="tag" id="weatherStatus">LOADING</span></div><h2>At the riverfront</h2>
+        <div class="env-mini"><div><span>Temperature</span><strong id="temperature">—</strong></div><div><span>Wind</span><strong id="wind">—</strong></div><div><span>Cloud</span><strong id="cloud">—</strong></div></div>
+        <p class="small muted" id="weatherTime">Model estimate at grid scale · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (DWD ICON)</p>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section id="strategy" class="view">
+  <div class="wide-grid">
+    <section class="card content-card"><span class="section-label">HYPOTHESIS</span><h2>The river as mediator</h2>
+      <div class="chain"><div><b>The river</b><span>Shared public space along the Neckar</span></div><i>→</i><div><b>Communities</b><span>The Arab community and the wider district</span></div><i>→</i><div class="dark"><b>Belonging</b><span>Connection, trust and a sense of place</span></div></div>
+      <p class="section-label" style="margin-top:22px">THREE PILLARS</p><div class="pillars"><span>Diversity and inclusion</span><span>Social support</span><span>Social cohesion and trust</span></div>
+      <p class="muted small">Studio board “The river as mediator”, Neckar Nexus, 2025.</p></section>
+    <section class="card content-card"><span class="section-label">THREE LAYERS ON THE RIVERBANK</span><h2>Spatial, programmatic, governance</h2><div class="layers" id="layers"></div><p class="muted small">Each layer uses vehicles that already exist in Stuttgart's planning and integration system. Studio board “Can the river hold the district together?”.</p></section>
+  </div>
+  <div class="data-heading"><div><p class="section-label">PHASED STRATEGIC PLAN</p><h2>Three phases</h2></div><span class="muted small">Objectives, milestones and key actions from the studio plan</span></div>
+  <div class="phase-grid" id="phaseGrid"></div>
+</section>
+
+<section id="governance" class="view">
+  <div class="wide-grid">
+    <section class="card content-card"><span class="section-label">GOVERNANCE LAYER</span><h2>Anchored in existing vehicles</h2><p class="muted">The plan does not invent a new body. It routes participation through arenas that already exist in Stuttgart.</p>
+      <div class="evidence-list"><div><span class="tag current">ENTRY POINT</span><b>Bezirksbeirat Bad Cannstatt</b><p>The district advisory board as the primary entry point.</p></div><div><span class="tag current">COORDINATION</span><b>Integrationsausschuss</b><p>Coordination through the city's integration committee.</p></div><div><span class="tag current">PARTNER</span><b>A funded community partner role</b><p>A paid role for a community partner, so participation does not depend on volunteers alone.</p></div></div></section>
+    <section class="card content-card"><span class="section-label">ACTORS IN THE PLAN</span><h2>Who takes part</h2><p class="muted">Actors named in the studio's strategic plan, from public bodies to civic and private partners.</p><div id="actorGroups"></div></section>
+    <section class="card content-card"><span class="section-label">PARTICIPATION METHODS</span><h2>From observation to co-creation</h2><div class="method-table" id="methods"></div><p class="muted small">Key actions from the studio's phased plan.</p></section>
+    <section class="card content-card"><span class="section-label">LOCAL FEEDBACK LOG</span><h2>Notes on the riverfront</h2><p class="muted">Save a simulated consultation note on this device. Nothing is sent to the city or to other people.</p>
+      <form id="feedbackForm"><label for="role">Perspective</label><select id="role"><option>Resident</option><option>Arab community member</option><option>Local business</option><option>Youth or social services</option><option>Cultural group</option><option>Planning office</option></select><label for="comment">Your observation</label><textarea id="comment" rows="4" placeholder="Where do you meet by the river? What keeps you away?" required maxlength="700"></textarea><button class="primary full" type="submit">Add note</button></form>
+      <div id="feedbackList" class="feedback-list"></div></section>
+  </div>
+</section>
+
+<section id="evidence" class="view">
+  <div class="wide-grid">
+    <section class="card content-card"><span class="section-label">RESEARCH FOUNDATION</span><h2>From the studio to the twin</h2><p><strong>Neckar Nexus</strong> · M.Sc. IUSD studio, University of Stuttgart, 2025</p><p class="muted">Team: Habiba Al Harrasi, Gréta Fazekas, Veronika Babiča, Hediyeh Khoramshahi. Supervision: Dr. Shaharin Elham, Angie Carolina Camacho Gutiérrez, Prof. Dr.-Ing. Astrid Ley, Dr. Leonie Fischer.</p><p>The studio used interviews, ethnographic observation along the riverbank, participatory mapping, and demographic and migration-history mapping. It found that the Arab community is visible along the right bank, in shops, cafés and informal use of the riverside, but rarely present in formal participation.</p>
+      <div class="decision-update"><b>Added in 2026, after the studio</b><p>This twin is Hediyeh Khoramshahi's own supplementary prototype, built from open data to extend the project's spatial reading. It was not part of the original studio submission, and its numbers are not studio findings.</p></div></section>
+    <section class="card content-card"><span class="section-label">DATA PROVENANCE</span><h2>What is real, what is modelled?</h2><div class="evidence-list">
+      <div><span class="tag current">IMPORTED</span><b>Official 3D buildings</b><p>LoD2 building surfaces and relative heights from LGL Baden-Württemberg (tiles 515_5404 and 515_5406, 2026 release). Terrain is flattened; building interiors and holes are simplified for display.</p></div>
+      <div><span class="tag current">IMPORTED</span><b>River, streets, green space, trees and places</b><p>OpenStreetMap snapshot <span id="osmStamp"></span>. Road widths and tree sizes are estimated where not tagged. Mapped trees and places are not a census.</p></div>
+      <div><span class="tag">CALCULATED</span><b>Walking bands and indicators</b><p>Bands are straight-line buffers around the river polygon over land, not walking routes. Counts and shares are calculated from the mapped features inside the model extent.</p></div>
+      <div><span class="tag">FROM THE STUDIO</span><b>Strategy, phases, layers and actors</b><p>Transcribed from the studio boards. The plan's locations are schematic; the phase highlights show kinds of real places, not chosen sites.</p></div></div></section>
+    <section class="card content-card"><span class="section-label">TRANSPARENT MODEL</span><h2>How the numbers are made</h2><div class="method-table"><div><b>Distance to the river</b><span>Straight-line distance from each place or building centre to the nearest edge of the mapped Neckar water area (EPSG:25832).</span></div><div><b>Everyday places</b><span>OSM points grouped as food and drink, community and culture, education and childcare, play and sport (including mapped playgrounds and pitches), shops, and public transport stops.</span></div><div><b>Green share of land</b><span>Mapped parks, gardens, grass, woodland, meadows, allotments, playgrounds and pitches inside the band, divided by the land area of the band.</span></div><div><b>Model extent</b><span>About 1.15 × 0.9 km along a 1 km stretch of the Neckar between the König-Karls-Brücke area and the Mühlsteg; bands near 500 m reach the edge of the model.</span></div></div><button id="downloadEvidence" class="secondary full">Export model assumptions and current view</button></section>
+    <section class="card content-card"><span class="section-label">LIMITATIONS</span><h2>Read with care</h2><ol class="roadmap"><li><b>Not an official model</b><p>A research prototype based on open data, not a municipal planning tool.</p></li><li><b>No social data</b><p>The twin does not map communities or people. The studio's observations of community presence are not georeferenced here.</p></li><li><b>Straight-line distances</b><p>Barriers such as main roads, rail lines and the lock are not modelled as walking obstacles.</p></li><li><b>Incomplete mapping</b><p>OpenStreetMap coverage of shops, cafés and community places can be uneven.</p></li></ol></section>
+  </div>
+</section>
+<footer><span>RIVER/TWIN — Supplementary prototype by Hediyeh Khoramshahi, 2026, based on the Neckar Nexus studio (2025)</span><span>Open-data research prototype · Not an official municipal model</span></footer>
+</main>
+<script src="streets-data.js"></script>
+<script src="buildings-data.js"></script>
+<script src="app.js"></script>
+</body></html>
