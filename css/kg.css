@@ -731,3 +731,11 @@ main { counter-reset: pr; }
     .kg-contact h2 { font-size: 34px; line-height: 44px; }
     .kg-foot ul { gap: 4px 14px; }
 }
+@media (max-width: 760px) {
+    .kg-about__card { gap: 0; }
+    .kg-about__head h2 { margin-bottom: 4px; }
+    .kg-name h1 { font-size: 23px; letter-spacing: .01em; }
+    .kg-name .kg-name__role { font-size: 10px; letter-spacing: .1em; }
+}
+@media (max-width: 380px) { .kg-name h1 { font-size: 20px; } }
+@media (max-width: 760px) { .pf-hero { margin-bottom: 0; } .pf-facts { margin-top: 18px; } }
