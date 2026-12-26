@@ -770,3 +770,5 @@ main { counter-reset: pr; }
     .twin-callout__text { padding: 20px; }
     .twin-callout__text b { font-size: 20px; line-height: 27px; }
 }
+.twin-callout__text em::after, .twin-mobile b::after { content: " →"; }
+.kg-btn--ghost::after { content: "↗"; }
