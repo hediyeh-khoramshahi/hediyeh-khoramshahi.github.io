@@ -739,3 +739,34 @@ main { counter-reset: pr; }
 }
 @media (max-width: 380px) { .kg-name h1 { font-size: 20px; } }
 @media (max-width: 760px) { .pf-hero { margin-bottom: 0; } .pf-facts { margin-top: 18px; } }
+
+/* Urban Twin project page */
+.twin-hero-cta { margin-top: 18px; }
+.twin-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.kg-btn--ghost { background: transparent; }
+.twin-frame { width: min(1500px, calc(100vw - 40px)); margin: 10px 0 0 50%; transform: translateX(-50%); height: min(88vh, 980px); border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: var(--shadow-md, 0 10px 30px rgba(0,0,0,.12)); background: #f3efe6; }
+.twin-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.twin-mobile { display: none; }
+.twin-attr { font-size: 14px; line-height: 23px; text-align: left; }
+.twin-attr a, .pf-text .pf-list a { color: var(--brand); }
+.pf-steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.twin-callout__card { display: grid; grid-template-columns: 42% 1fr; gap: 0; background: #ffffff; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow-sm); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.twin-callout__card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.twin-callout__card img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; display: block; }
+.twin-callout__text { padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.twin-callout__text .pf-label { color: #8a5a1e; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; }
+.twin-callout__text b { font-family: var(--head); font-stretch: 108%; font-weight: 800; font-size: 24px; line-height: 31px; color: var(--brand); }
+.twin-callout__text em { font-style: normal; font-weight: 700; color: var(--brand); }
+@media (max-width: 760px) {
+    .twin-frame { display: none; }
+    .twin-mobile { display: block; margin: 6px 0 0; background: #ffffff; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow-sm); }
+    .twin-mobile img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; }
+    .twin-mobile span { display: block; padding: 14px 16px 4px; font-size: 14px; line-height: 21px; color: var(--ink-2); }
+    .twin-mobile b { display: block; padding: 4px 16px 16px; color: var(--brand); }
+    .twin-actions .kg-btn--ghost { display: none; }
+    .pf-steps--4 { grid-template-columns: 1fr; }
+    .twin-callout__card { grid-template-columns: 1fr; }
+    .twin-callout__card img { min-height: 0; aspect-ratio: 16 / 10; }
+    .twin-callout__text { padding: 20px; }
+    .twin-callout__text b { font-size: 20px; line-height: 27px; }
+}

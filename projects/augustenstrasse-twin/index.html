@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Research-informed participatory urban twin prototype for the Augustenstraße Superblock in Stuttgart-West.">
+<title>Augustenstraße Urban Twin | Scenario Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site-theme.css">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<script>if(window.top!==window.self)document.documentElement.classList.add("embedded")</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Augustenstraße Urban Twin home"><span class="brand-icon"><i></i><i></i><i></i><i></i></span><span>STREET<span class="brand-light">/</span>TWIN</span></a>
+  <div class="top-location"><span class="map-pin">◎</span> Stuttgart-West <span class="header-separator">/</span> Augustenstraße</div>
+  <div class="top-right"><a class="header-btn site-back" href="../urban-twin.html" target="_top" title="Back to the project page in Hediyeh Khoramshahi's portfolio">← <span>Portfolio</span></a><span class="live"><span></span> DATA-CONNECTED PROTOTYPE</span><button class="header-btn" id="exportTop" title="Export scenario">↓ <span>Export</span></button></div>
+</header>
+<main>
+<section class="intro">
+  <div><p class="eyebrow">URBAN TRANSFORMATION &amp; GOVERNANCE</p><h1>Augustenstraße <span>Urban Twin</span></h1><p class="subtitle">A georeferenced urban model for testing design choices against documented street evidence.</p></div>
+  <div class="intro-right"><div class="statusline"><span class="statusdot"></span><strong>Interim retained</strong></div><div>Decision update · 1 December 2026</div></div>
+</section>
+<nav class="tabs" aria-label="Main views">
+  <button class="tab active" data-tab="lab"><span class="tab-icon">▱</span> Scenario lab</button>
+  <button class="tab" data-tab="data"><span class="tab-icon">▥</span> Urban data</button>
+  <button class="tab" data-tab="governance"><span class="tab-icon">◈</span> Governance &amp; participation</button>
+  <button class="tab" data-tab="evidence"><span class="tab-icon">≡</span> Evidence &amp; methods</button>
+</nav>
+<section id="lab" class="view active">
+  <div class="workspace">
+    <aside class="card controls">
+      <div class="panel-top"><span class="section-label">SCENARIO DESIGN</span><button class="text-btn" id="reset">Reset</button></div>
+      <h2>Street configuration</h2><p class="muted small">Compare three trajectories or make your own intervention.</p>
+      <div class="scenario-list" id="scenarios">
+        <button data-scenario="interim" class="scenario selected"><span class="radio"></span><div><b>Strategic interim</b><small>Hold the provisional design</small></div><span class="tag current">BASE</span></button>
+        <button data-scenario="pilot" class="scenario"><span class="radio"></span><div><b>Pilot phase</b><small>Restore temporary elements</small></div></button>
+        <button data-scenario="permanent" class="scenario"><span class="radio"></span><div><b>Permanent redesign</b><small>Rebuild for lasting change</small></div></button>
+      </div>
+      <div class="divider"></div>
+      <p class="section-label">INTERVENTIONS <span id="customMark" class="tag" hidden>CUSTOM</span></p>
+      <div class="control"><label for="trees">Tree / planter units <strong id="treesVal">3</strong></label><input id="trees" type="range" min="0" max="24" value="3"><div class="range-scale"><span>0</span><span>24</span></div></div>
+      <div class="control"><label for="reclaim">Parking reallocation <strong id="reclaimVal">20%</strong></label><input id="reclaim" type="range" min="0" max="100" step="5" value="20"><div class="range-scale"><span>0%</span><span>100%</span></div></div>
+      <div class="control"><label for="filters">Modal filters <strong id="filtersVal">4</strong></label><input id="filters" type="range" min="0" max="4" value="4"><div class="range-scale"><span>None</span><span>4 intersections</span></div></div>
+      <div class="control"><label for="seating">Seating modules <strong id="seatingVal">4</strong></label><input id="seating" type="range" min="0" max="16" value="4"><div class="range-scale"><span>0</span><span>16</span></div></div>
+      <div class="switch-row"><div><b>Soil-planted trees</b><small>Permanent planting</small></div><input id="soil" class="switch" type="checkbox" aria-label="Soil-planted trees"></div>
+      <button class="primary full" id="saveScenario">Save scenario</button><div class="save-msg" id="saveMsg" role="status"></div>
+    </aside>
+    <div class="map-column">
+      <section class="card map-card">
+        <div class="map-header"><div><div class="section-label">SPATIAL MODEL</div><h2>Augustenstraße corridor</h2></div><div class="segmented" aria-label="Display mode"><button class="active" id="view3d">3D</button><button id="view2d">2D</button></div></div>
+        <div class="map-wrap" id="mapWrap">
+          <canvas id="city" aria-label="Interactive georeferenced 3D building and street model of Augustenstraße. Select a numbered feature for details."></canvas>
+          <div class="map-top"><span class="map-chip"><i></i> OFFICIAL LoD2 + OSM</span><span class="map-chip" id="modelScenario">Strategic interim</span></div>
+          <div class="map-tools"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="rotate" title="Rotate clockwise" aria-label="Rotate clockwise">↻</button><button id="panView" title="Toggle pan mode" aria-label="Toggle pan mode" aria-pressed="false">✥</button><button id="homeView" title="Reset view" aria-label="Reset view">⌂</button></div>
+          <div class="map-bottom"><span id="mapInstructions">Drag to rotate · Scroll to zoom · Select a building</span><span id="scaleLabel">100 m</span></div>
+          <div id="mapDetail" class="map-detail" hidden><button aria-label="Close feature details" id="closeDetail">×</button><div id="featureDetail"></div></div>
+          <div class="north" title="Grid north"><span>N</span><div id="northArrow">▲</div></div>
+        </div>
+        <div class="map-footer">
+          <div class="legend"><span><i class="legend-color green"></i> Mapped trees</span><span><i class="legend-color yellow"></i> Scenario space</span><span><i class="legend-color coral"></i> Modal filter</span><span><i class="legend-color gray"></i> Buildings</span></div>
+          <label class="shade-toggle"><input id="trafficLayer" type="checkbox"> Traffic evidence</label><label class="shade-toggle"><input id="shadows" type="checkbox" checked> Sun &amp; shade</label>
+        </div>
+        <div class="sunbar"><span>☀</span><label for="sunDate">Solar study</label><input id="sunDate" type="date" value="2026-06-21" aria-label="Shadow study date"><input id="sunTime" type="range" min="6" max="21" step=".5" value="12" aria-label="Local time"><strong id="timeVal">12:00</strong></div><div class="map-data-line"><span id="sunInfo">Solar position at selected date and time · flat-ground approximation</span><a href="https://opengeodata.lgl-bw.de/" target="_blank" rel="noopener">© LGL BW</a> (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">DL-DE BY 2.0</a>) · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OSM</a></div>
+      </section>
+      <section class="card geo-strip"><div><span class="section-label">SPATIAL DATA</span><strong>570</strong><small>LoD2 building objects</small></div><div><span class="section-label">MAPPED GREENERY</span><strong>119</strong><small>OSM trees (not census)</small></div><div><span class="section-label">CORRIDOR</span><strong>735 m</strong><small>Endpoint distance</small></div><button class="secondary" data-go="data">Open urban data</button></section><section class="comparison">
+        <div class="comparison-heading"><div><p class="section-label">SCENARIO PERFORMANCE</p><h2>Design indicators</h2></div><span class="muted small">vs. scenario baseline · conceptual estimates</span></div>
+        <div class="metric-grid">
+          <article class="card metric"><span class="metric-icon green-icon">♧</span><p>Tree / planter units</p><strong id="metricTrees">3</strong><small id="deltaTrees" class="delta">Baseline</small></article>
+          <article class="card metric"><span class="metric-icon amber-icon">▦</span><p>Reallocated parking</p><strong id="metricArea">150 <em>m²</em></strong><small id="deltaArea" class="delta">Baseline</small></article>
+          <article class="card metric"><span class="metric-icon teal-icon">◒</span><p>Parking area share</p><strong id="metricPublic">20<em>%</em></strong><small id="deltaPublic" class="delta">Baseline</small></article>
+          <article class="card metric"><span class="metric-icon violet-icon">⊥</span><p>Modal filters</p><strong id="metricFilters">4 <em>/ 4</em></strong><small id="deltaFilters" class="delta">Baseline</small></article>
+        </div>
+      </section>
+    </div>
+    <aside class="insights">
+      <section class="card insight-card">
+        <div class="panel-top"><span class="section-label">DECISION SUPPORT</span><span class="tag">RULE-BASED</span></div>
+        <h2>Scenario assessment</h2><p id="scenarioSummary" class="summary"></p>
+        <p class="section-label" style="margin-top:22px">GOAL ALIGNMENT</p>
+        <div id="scores" class="scores"></div>
+        <div class="divider"></div>
+        <p class="section-label">TRADE-OFFS &amp; NEXT STEPS</p><div id="takeaways" class="takeaways"></div>
+      </section>
+      <section class="card governance-preview">
+        <span class="section-label">RESEARCH LENS</span><h2>Beyond the physical street</h2>
+        <p>The December 2026 committee decision retains interim measures and advances planning for permanent reconstruction; the thesis explains the preceding governance period.</p>
+        <div class="mini-status"><span><i class="dot maintained"></i> Maintained</span><span><i class="dot modified"></i> Modified</span><span><i class="dot unresolved"></i> Unresolved</span><span><i class="dot discontinued"></i> Discontinued</span></div>
+        <button class="secondary full" data-go="governance">Explore governance</button>
+      </section>
+    </aside>
+  </div>
+</section>
+<section id="data" class="view">
+  <div class="data-header card"><div><p class="section-label">CONNECTED ENVIRONMENTAL DATA</p><h2>Stuttgart-West conditions</h2><p class="muted small">Current model-grid conditions requested at the project centroid, not measurements on Augustenstraße itself.</p></div><button class="secondary" id="refreshData">Refresh data</button></div>
+  <div class="env-grid">
+    <article class="card env-card"><div class="panel-top"><span class="section-label">WEATHER MODEL</span><span class="tag" id="weatherStatus">LOADING</span></div><h2>Atmospheric conditions</h2><div class="env-values"><div><span>Temperature</span><strong id="temperature">—</strong></div><div><span>Relative humidity</span><strong id="humidity">—</strong></div><div><span>Wind speed</span><strong id="wind">—</strong></div><div><span>Cloud cover</span><strong id="cloud">—</strong></div></div><p class="small muted" id="weatherTime">Awaiting API response</p><p class="small muted"><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo / DWD ICON model</a> · current model estimates (grid scale)</p></article>
+    <article class="card env-card"><div class="panel-top"><span class="section-label">AIR QUALITY MODEL</span><span class="tag" id="airStatus">LOADING</span></div><h2>Regional concentrations</h2><div class="env-values"><div><span>PM₂.₅</span><strong id="pm25">—</strong></div><div><span>PM₁₀</span><strong id="pm10">—</strong></div><div><span>NO₂</span><strong id="no2">—</strong></div><div><span>O₃</span><strong id="ozone">—</strong></div></div><p class="small muted" id="airTime">Awaiting API response</p><p class="small muted"><a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo / Copernicus CAMS</a> · regional forecast grid, not a local sensor</p></article>
+  </div>
+  <section class="card measured-card" id="sensorCard"><div class="panel-top"><span class="section-label">AIR MONITORING STATION</span><span class="tag">OBSERVED</span></div><h2>Stuttgart Hauptstätter Straße</h2><p class="muted small">Closest available active UBA station found in the city's listed stations in this query (approx. 0.73 km from model centroid); roadside, not Augustenstraße.</p><div id="stationValues" class="env-values"></div><p class="small muted" id="stationTime">Station snapshot not available.</p><p class="small muted"><a href="https://luftdaten.umweltbundesamt.de/air-data/mv/overview" target="_blank" rel="noopener">Umweltbundesamt air data</a> · provisional observations</p></section>
+  <div class="data-heading"><div><p class="section-label">DOCUMENTED EVALUATION</p><h2>What changed during the pilot?</h2></div><a class="source-link" href="https://allris.stuttgart.de/wicket/resource/org.apache.wicket.Application/doc1448874.pdf" target="_blank" rel="noopener">Council report 0505/2026 BV</a></div>
+  <div class="observed-kpis"><article class="card"><span>Parking spaces removed</span><strong>33</strong><small>Across project area</small></article><article class="card"><span>Remaining on-street spaces</span><strong>700+</strong><small>Parking management zone W4</small></article><article class="card"><span>Largest reported reduction</span><strong>up to 63%</strong><small>Section-specific traffic change, council summary</small></article><article class="card"><span>Modal filters</span><strong>4</strong><small>Installed during trial</small></article></div>
+  <div class="data-charts">
+    <article class="card content-card"><div class="panel-top"><span class="section-label">MEASURED TRAFFIC</span><div class="segmented"><button id="trafficAM" class="active">AM</button><button id="trafficPM">PM</button></div></div><h2>Vehicle counts by street</h2><p class="muted small">Vehicles/hour · 5 Apr 2022 vs 13 May 2025, selected monitored streets. Morning 07–08 h, evening 17–18 h.</p><div class="chart-legend"><span><i style="background:#a4b0ab"></i> 2022 · before</span><span><i style="background:#31806e"></i> 2025 · pilot</span></div><div id="trafficChart"></div><p class="muted small">Source: BrennerPlan traffic evaluation, Table 6, report attachment p. 30 (PDF p. 70).</p><button class="secondary full" id="exportTraffic">Download measured traffic CSV</button></article>
+    <article class="card content-card"><span class="section-label">MEASURED PARKING</span><h2>On-street occupancy</h2><p class="muted small">Parking-management zone W4 · before and during trial</p><div class="chart-legend"><span><i style="background:#a4b0ab"></i> 2022</span><span><i style="background:#31806e"></i> 2025</span></div><div id="parkingChart"></div><div class="governance-detail"><b>Governance implications</b><p>Overall parking occupancy was broadly stable. Most measured internal streets saw lower traffic; the northern Reuchlinstraße morning count increased, and Knospstraße required monitoring and additional consideration.</p></div><p class="muted small">Source: council report 0505/2026 BV, pp. 2–3.</p></article>
+  </div>
+  <section class="card content-card source-card"><span class="section-label">DATA CATALOG</span><h2>Data sources and update type</h2><div class="source-table"><div><b>3D buildings &amp; roof geometry</b><span>570 LoD2 objects · LGL BW; extracted Feb 2026, cadastral footprint status 1 Apr 2025</span><span class="tag current">IMPORTED</span></div><div><b>Roads &amp; mapped trees</b><span>OSM / Overpass snapshot · 25 Dec 2026; widths/crowns estimated where missing</span><span class="tag current">IMPORTED</span></div><div><b>Traffic and parking</b><span>BrennerPlan / official council evaluation, 2022–2025 counts · released Nov/Dec 2026</span><span class="tag current">OBSERVED</span></div><div><b>Weather &amp; air quality</b><span>Automatically requested on dashboard visit and refresh via Open-Meteo; modelled grids. UBA station is a separately labelled observed snapshot.</span><span class="tag">API CONNECTED</span></div><div><b>Street-level sensors &amp; tree cadastre</b><span>No verified street-specific real-time feed or official tree registry export connected</span><span class="tag">NOT CONNECTED</span></div></div></section>
+</section>
+<section id="governance" class="view">
+  <div class="wide-grid">
+    <section class="card content-card">
+      <span class="section-label">THESIS FRAMEWORK · FOUR-FOLD CO-PRESENCE</span><h2>What stayed, changed, or disappeared?</h2><p class="muted">Documented post-pilot status as analysed in the September 2026 thesis. Select a category to inspect the evidence and its administrative condition.</p>
+      <div class="decision-update"><b>1 December 2026 · Post-thesis update</b><p>The city committee agreed to retain the interim arrangement while pursuing permanent redesign. Design and funding decisions remain to be developed. <a href="https://www.stuttgart.de/pressemitteilungen/2026/dezember/superblock-west-weniger-durchgangsverkehr-und-laerm-hoehere-aufenthaltsqualitaet-7256040" target="_blank" rel="noopener">Official announcement</a></p></div><div class="four-grid" id="fourGrid"></div>
+      <div id="governanceDetail" class="governance-detail"></div>
+    </section>
+    <section class="card content-card">
+      <span class="section-label">PARTICIPATORY PLANNING</span><h2>Your priorities</h2><p class="muted">Adjust weights to compare the current scenario against others. These are your preferences, not measured stakeholder positions.</p>
+      <div id="priorityControls"></div>
+      <div id="ranking" class="ranking"></div>
+      <button class="secondary full" data-go="lab">Return to scenario lab</button>
+    </section>
+    <section class="card content-card">
+      <span class="section-label">ACTOR CONSTELLATION</span><h2>Who needs to be involved?</h2><p class="muted">Roles documented in the thesis. Select an actor to view the decision responsibilities.</p>
+      <div class="actor-list" id="actorList"></div>
+      <div id="actorDetail" class="governance-detail"></div>
+    </section>
+    <section class="card content-card">
+      <span class="section-label">LOCAL FEEDBACK LOG</span><h2>Participatory scenario notes</h2><p class="muted">Save a simulated consultation comment on this device. Nothing is sent to the city or other people.</p>
+      <form id="feedbackForm"><label for="role">Perspective</label><select id="role"><option>Resident</option><option>Local business</option><option>Planning office</option><option>Mobility advocate</option><option>Environmental group</option></select><label for="comment">Your observation</label><textarea id="comment" rows="4" placeholder="What works? What needs to change?" required maxlength="700"></textarea><button class="primary full" type="submit">Add feedback</button></form>
+      <div id="feedbackList" class="feedback-list"></div>
+    </section>
+  </div>
+</section>
+<section id="evidence" class="view">
+  <div class="wide-grid">
+    <section class="card content-card"><span class="section-label">RESEARCH FOUNDATION</span><h2>From the thesis to the twin</h2><p><strong>After the Experiment: The Strategic Interim in the Governance of Stuttgart’s Augustenstraße Superblock</strong></p><p class="muted">Hediyeh Khoramshahi · MSc IUSD · University of Stuttgart · 18 September 2026</p><p>The thesis investigates the governance trajectory after a resident-initiated traffic trial. Its qualitative evidence includes 68 primary documents, six semi-structured interviews and supplementary site observations.</p><div class="timeline"><div><b>2020–2023</b><span>Bottom-up initiative and council authorisation</span></div><div><b>Jun 2024 – Oct 2025</b><span>Pilot and four Round Tables</span></div><div><b>From Nov 2025</b><span>Strategic Interim; decision pending at the September thesis snapshot</span></div><div><b>1 Dec 2026</b><span>Committee supports further permanent redesign planning; interim retained until implementation</span></div></div><p class="small muted">Sources: thesis abstract, Chapter 4 (pp. 37–44), Chapter 5.5 (pp. 67–70), Table 5.3.</p></section>
+    <section class="card content-card"><span class="section-label">DATA PROVENANCE</span><h2>What is real, what is modelled?</h2><div class="evidence-list"><div><span class="tag current">DOCUMENTED</span><b>Four modal filters and three retained Baumkübel</b><p>Documented interim measures, along with one-way routing and public-engagement changes.</p></div><div><span class="tag current">IMPORTED</span><b>Georeferenced geometry</b><p>Real building footprints, roof surfaces and relative heights from LGL LoD2. Street centre lines and mapped trees from OSM. Terrain is flattened; building surface interiors are simplified for rendering, and road widths and tree sizes may be estimates.</p></div><div><span class="tag">MODELLED</span><b>Scenario quantities and goal scores</b><p>Calculated from selected inputs, including a separate 60-slot conceptual corridor parking inventory (12.5 m² per slot). No traffic or microclimate prediction is calibrated. Solar position is calculated at the model centroid; illustrative cast shadows approximate the building envelopes on a flat ground plane.</p></div></div></section>
+    <section class="card content-card"><span class="section-label">TRANSPARENT MODEL</span><h2>Indicator calculations</h2><div class="method-table"><div><b>Reallocated parking area</b><span>60 × 12.5 m² × selected parking share</span></div><div><b>Parking area share</b><span>Share of conceptual parking area reallocated, not total street area</span></div><div><b>Goal alignment (0–100)</b><span>Greening = 85 × trees/24 + 15 if soil-planted (with trees); public space = 0.7 × reallocated % + 30 × seating/16; filter coverage = 25 × filters; maintenance = 100 − tree count × (1.2 with soil, otherwise 2.5) − 1.6 × seating − 0.15 × reallocated % − 8 if soil-planted. Scores are rounded and bounded to 0–100; the selected priority weights form a weighted mean.</span></div><div><b>Scenarios</b><span>Interim defaults include factual filter and planter counts; parking/seating quantities and all alternative designs are illustrative.</span></div></div><button id="downloadEvidence" class="secondary full">Export model assumptions and scenario</button></section>
+    <section class="card content-card"><span class="section-label">PATH TO A DIGITAL TWIN</span><h2>Upgrade roadmap</h2><ol class="roadmap"><li><b>Spatial calibration</b><p>LoD2 and OSM are integrated. Next: official digital terrain and surveyed street widths, furniture and tree data.</p></li><li><b>Evidence integration</b><p>Traffic and parking counts from the official evaluation are integrated; expand to participation and health datasets.</p></li><li><b>Simulation validation</b><p>Link validated traffic and thermal models; compare predictions with observations.</p></li><li><b>Live feedback loop</b><p>Connect approved sensors and municipal records with consent, governance and updates.</p></li></ol></section>
+  </div>
+</section>
+<footer><span>STREET/TWIN — Research-informed concept by Hediyeh Khoramshahi</span><span>Data-connected research prototype · Not an official municipal model</span></footer>
+</main>
+<script src="streets-data.js"></script>
+<script src="buildings-data.js"></script>
+<script src="app.js"></script>
+<script src="env-snapshot.js"></script>
+<script src="urban-data.js"></script>
+</body></html>

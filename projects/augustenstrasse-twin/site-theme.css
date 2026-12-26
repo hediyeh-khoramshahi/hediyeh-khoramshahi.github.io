@@ -1,0 +1,27 @@
+/* Hediyeh Khoramshahi portfolio theme for the Urban Twin (Forest and linen).
+   Loaded after style.css; it changes colours and type only, not the layout or behaviour. */
+:root{--ink:#1d221e;--muted:#5e655f;--primary:#2f4a3a;--mint:#eef0e7;--border:#e2dccf;--bg:#f3efe6;--shadow:0 3px 14px rgba(47,74,58,.07)}
+body{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;background:#f3efe6;color:#1d221e}
+h1,h2,.brand{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-stretch:108%}
+h1{font-weight:800;letter-spacing:-.02em;color:#2f4a3a}h1 span{color:#c48a3a;font-weight:600}
+h2{font-weight:750;color:#1d221e}
+.topbar{background:#2f4a3a}.brand-light{color:#e6c28c}.brand-icon i{background:#a9b89a}.brand-icon i:nth-child(2){background:#e6c28c}.brand-icon i:nth-child(3){background:#dfe5d8}
+.top-location,.live{color:#dfe5d8}.live span{background:#a9b89a}.map-pin{color:#a9b89a}
+.eyebrow{color:#8a5a1e}.section-label{color:#6b6f62}
+.tabs{border-bottom-color:#d9d2c2}.tab.active{color:#2f4a3a;border-color:#c48a3a}
+.card{border-color:#e2dccf}
+.primary{background:#2f4a3a;border-color:#2f4a3a}.primary:hover{background:#22382b}
+.secondary{color:#2f4a3a;border-color:#c8cfbd;background:#fff}.secondary:hover{background:#eef0e7}
+.text-btn{color:#8a5a1e}
+.scenario.selected{background:#eef0e7;border-color:#2f4a3a}.selected .radio{border-color:#2f4a3a}.selected .radio:after{background:#2f4a3a}
+.tag.current{color:#2f4a3a;background:#e4eadb}
+.control label strong,.geo-strip strong,.observed-kpis strong,.score-row b,.rank-item b{color:#2f4a3a}
+input[type=range]{accent-color:#2f4a3a}.switch:checked{background:#2f4a3a}.shade-toggle input{accent-color:#2f4a3a}
+.segmented .active{color:#2f4a3a}
+.map-data-line a,.source-link,.decision-update a,.env-card a,.measured-card a{color:#2f4a3a}
+.four-item.sel,.actor-list button.sel{border-color:#2f4a3a;background:#eef0e7}
+.governance-detail{background:#f1efe6;border-color:#e2dccf;color:#2f4a3a}
+.decision-update{border-left-color:#c48a3a;background:#f6ebd9;color:#6b4a1c}
+.timeline{border-left-color:#a9b89a}.timeline div:before{background:#2f4a3a}
+.site-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+html.embedded .site-back{display:none}
